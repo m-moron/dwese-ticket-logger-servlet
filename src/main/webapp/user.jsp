@@ -1,7 +1,5 @@
-
 <%@ include file="header.jsp" %>
 <%
-
 // Obtener el atributo userName desde la solicitud
 String userName = (String) request.getAttribute("userName");
 // Verificar si userName no es null antes de mostrarlo

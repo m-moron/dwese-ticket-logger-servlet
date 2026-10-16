@@ -3,6 +3,7 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 import org.iesalixar.daw2.MireiaMoron.dao.DatabaseConnectionManager;
+import org.iesalixar.daw2.MireiaMoron.dao.DataInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.sql.Connection;
@@ -35,7 +36,8 @@ public class AppContextListener implements ServletContextListener {
                 return;
             }
 
-            // Cargar los datos desde el archivo SQLDataInitializer.loadDataFromSQL(sqlFileStream);
+            // Cargar los datos desde el archivo SQL
+            DataInitializer.loadDataFromSQL(sqlFileStream);
             logger.info("Carga de datos finalizada.");
 
         } catch (Exception e) {
@@ -45,6 +47,7 @@ public class AppContextListener implements ServletContextListener {
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
 // Cerramos la conexión a la base de datos cuando se destruye el contexto
-        logger.info("Cerrando la conexión a la base de datos al apagar la aplicación...");DatabaseConnectionManager.closeConnection();
+        logger.info("Cerrando la conexión a la base de datos al apagar la aplicación...");
+        DatabaseConnectionManager.closeConnection();
     }
 }
