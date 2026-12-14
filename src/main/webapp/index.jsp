@@ -23,7 +23,7 @@ return ++counter;
 
 <%
 // Código Java embebido (Scriptlet)
-String userName = "Rocío Cortés";
+String userName = "Mireia Morón";
 int age = 18;
 %>
 
