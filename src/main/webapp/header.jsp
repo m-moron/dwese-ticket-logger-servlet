@@ -6,16 +6,35 @@
 <!DOCTYPE html>
 <html lang="${sessionScope.locale.language}">
 <head>
-    <!-- Esta directiva debe ir dentro del head si se usan mensajes en el <title> -->
     <fmt:setBundle basename="messages"/>
     <title><fmt:message key="msg.title"/></title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
 </head>
 
 <body>
-<!-- Esta directiva debe ir dentro del body para que tenga efecto sobre todos los mensajes del body -->
-<form action="changeLanguage" method="get">
-    <select name="lang" onchange="this.form.submit()">
-        <option value="en" ${sessionScope.locale.language == 'en' ? 'selected' : ''}>English</option>
-        <option value="es" ${sessionScope.locale.language == 'es' ? 'selected' : ''}>Español</option>
-    </select>
-</form>
+
+<header class="cabecera">
+    <div class="logo">
+        <span class="logo-icono">TL</span>
+        <span>Ticket Logger</span>
+    </div>
+
+    <nav class="menu">
+        <a href="${pageContext.request.contextPath}/index.jsp">Inicio</a>
+        <a href="${pageContext.request.contextPath}/regions">Comunidades Autónomas</a>
+        <a href="${pageContext.request.contextPath}/provinces">Provincias</a>
+        <a href="${pageContext.request.contextPath}/user">Usuarios</a>
+    </nav>
+
+    <div class="opciones">
+        <form action="${pageContext.request.contextPath}/changeLanguage" method="get">
+            <select name="lang" onchange="this.form.submit()">
+                <option value="en" ${sessionScope.locale.language == 'en' ? 'selected' : ''}>English</option>
+                <option value="es" ${sessionScope.locale.language == 'es' ? 'selected' : ''}>Español</option>
+            </select>
+        </form>
+        <span class="usuario-icono">●</span>
+    </div>
+</header>
+
+<main class="contenedor">

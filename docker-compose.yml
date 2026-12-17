@@ -1,15 +1,32 @@
+services:
+  db:
+    image: mariadb:latest
+    container_name: ticket-logger-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
 
-  services:
-    db:
-      image: mariadb:latest
-      environment:
-        - MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
-        - MARIADB_DATABASE=${DB_DATABASE}
-        - MARIADB_USER=${DB_USER}
-        - MARIADB_PASSWORD=${DB_PASSWORD}
-      ports:
-        - "3307:3307"
-      volumes:
-        - db_data:/var/lib/mysql
-  volumes:
-    db_data:
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: ticket-logger-app
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:

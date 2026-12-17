@@ -1,3 +1,4 @@
+
 package org.iesalixar.daw2.MireiaMoron.dao;
 
 import io.github.cdimascio.dotenv.Dotenv;
@@ -14,12 +15,15 @@ public class DatabaseConnectionManager {
     private static final Logger logger =
             LoggerFactory.getLogger(DatabaseConnectionManager.class);
     // Cargamos el archivo .env usando dotenv
-    private static Dotenv dotenv = Dotenv.load();
+    private static Dotenv dotenv = Dotenv.configure()
+            .ignoreIfMissing()
+            .load();
     // Constructor privado para evitar la creación de instancias
     private DatabaseConnectionManager() {}
+
     /**
      * Método para obtener la instancia de la conexión. Si no existe, se
-     inicializa.
+     * inicializa.
      * Utiliza el patrón Singleton.
      *
      * @return La conexión a la base de datos
@@ -35,12 +39,15 @@ public class DatabaseConnectionManager {
                 String dbUser = dotenv.get("DB_USER");
                 String dbPassword = dotenv.get("DB_PASSWORD");
 
+                // Cargamos el controlador JDBC de MariaDB
+                Class.forName("org.mariadb.jdbc.Driver");
+
                 // Intentamos establecer la conexión
                 connection = DriverManager.getConnection(dbUrl, dbUser,
                         dbPassword);
                 logger.info("Conexión a la base de datos establecida exitosamente.");
             }
-        } catch (SQLException e) {
+        } catch (SQLException | ClassNotFoundException e) {
             logger.error("Error al conectar con la base de datos: {}",
                     e.getMessage(), e);
             throw new RuntimeException("No se pudo conectar a la base de datos.",
@@ -66,3 +73,4 @@ public class DatabaseConnectionManager {
         }
     }
 }
+
